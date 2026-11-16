@@ -7,6 +7,17 @@
     "local>renovate-bot/renovate-config//.renovate/automerge/github-actions.json5",
   ],
 
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^docker\\/Dockerfile$/'],
+      matchStrings: [
+        '#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\nARG RUSTIC_VERSION=(?<currentValue>\\S+)',
+      ],
+      versioningTemplate: 'semver',
+    },
+  ],
+
   dependencyDashboard: false,
   assignees: [
     "renovate-bot"

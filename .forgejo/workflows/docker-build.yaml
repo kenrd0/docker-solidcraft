@@ -2,13 +2,6 @@
 name: Build and Push Docker Image (Reusable)
 
 on:
-  workflow_call:
-    inputs:
-      dockerfile:
-        description: 'Dockerfile to use (relative to ./docker context)'
-        required: false
-        type: string
-        default: Dockerfile
   workflow_dispatch:
   push:
     branches:
@@ -39,13 +32,11 @@ jobs:
           profile: default
           provider: vault_approle
 
-      - name: Extract SolidCraft version from Dockerfile
-        env:
-          DOCKERFILE: ${{ inputs.dockerfile || 'Dockerfile' }}
+      - name: Extract version from Dockerfile
         run: |
           VERSION=$(just docker::version)
           if [ -z "$VERSION" ]; then
-            echo "Could not extract version from docker/${DOCKERFILE}"
+            echo "Could not extract version from Dockerfile"
             exit 1
           fi
           echo "VERSION=${VERSION}" >> "$GITHUB_ENV"

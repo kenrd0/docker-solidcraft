@@ -2,7 +2,7 @@
 
 FROM ghcr.io/linuxserver/baseimage-selkies:debiantrixie
 
-# Upstream release version, without the leading v.
+# renovate: datasource=github-releases depName=tangency-labs/solidcraft
 ARG SOLIDCRAFT_VERSION=0.30.0
 ARG TARGETARCH
 
