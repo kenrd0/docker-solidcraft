@@ -12,7 +12,7 @@
       customType: 'regex',
       managerFilePatterns: ['/^docker\\/Dockerfile$/'],
       matchStrings: [
-        '#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\nARG RUSTIC_VERSION=(?<currentValue>\\S+)',
+        '#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\nARG SOLIDCRAFT_VERSION=(?<currentValue>\\S+)',
       ],
       versioningTemplate: 'semver',
     },
