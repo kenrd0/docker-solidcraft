@@ -20,7 +20,7 @@
 
   dependencyDashboard: false,
   assignees: [
-    "renovate-bot"
+    "kenr"
   ],
   labels: [
     "renovate"
