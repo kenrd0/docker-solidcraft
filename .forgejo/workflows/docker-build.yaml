@@ -11,7 +11,7 @@ on:
 jobs:
   build-and-push:
     runs-on: docker
-    container: ghcr.io/catthehacker/ubuntu:act-latest-20260508@sha256:fe2762e81938afa7fe17aef88a4761a2e024ba81591b43a425100600d180d8e7
+    container: docker.io/catthehacker/ubuntu:act-26.04@sha256:a17ca1ab0676e450e5383024da90a53521edbbcf1e85b13a4d4a20bd5663eaa9
 
     steps:
       - name: Checkout code
