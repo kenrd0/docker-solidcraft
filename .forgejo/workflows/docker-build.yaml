@@ -72,8 +72,6 @@ jobs:
           file: ./docker/Dockerfile
           push: true
           tags: |
-            git.hlan.in/${{ env.FORGEJO_REPOSITORY }}:latest
-            git.hlan.in/${{ env.FORGEJO_REPOSITORY }}:${{ env.VERSION }}
             git.hlan.in/${{ env.FORGEJO_REPOSITORY_OWNER }}/${{ env.NAME }}:latest
             git.hlan.in/${{ env.FORGEJO_REPOSITORY_OWNER }}/${{ env.NAME }}:${{ env.VERSION }}
 

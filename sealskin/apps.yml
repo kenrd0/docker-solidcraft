@@ -6,7 +6,7 @@ apps:
     url: https://solidcraft.io/
     provider: docker
     provider_config:
-      image: git.hlan.in/kenr/docker-solidcraft:latest
+      image: git.hlan.in/kenr/solidcraft:latest
       # SealSkin proxies HTTP on 3000; Selkies' HTTPS endpoint is on 3001.
       port: 3000
       type: desktop
