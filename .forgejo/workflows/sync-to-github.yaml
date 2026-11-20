@@ -67,7 +67,7 @@ jobs:
       - name: Sync main branch to GitHub
         uses: https://github.com/ad-m/github-push-action@v0.8.0
         with:
-          github_url: github.com
+          github_url: https://github.com
           github_token: ${{ env.GH_REPO_TOKEN }}
           repository: ${{ env.GHCR_USERNAME }}/docker-solidcraft
           branch: main
