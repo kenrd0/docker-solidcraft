@@ -1,0 +1,12 @@
+
+default: version
+
+sync:
+    skopeo sync --src yaml --dest docker --all --preserve-digests --retry-times 3 \
+        --src-authfile "${HOME}/.docker/config.json" \
+        --dest-authfile "${HOME}/.docker/config.json" \
+        --src-tls-verify --dest-tls-verify --insecure-policy \
+        skopeo-sync.yaml "${GHCR_REGISTRY}/${GHCR_USERNAME}"
+
+version:
+    skopeo --version

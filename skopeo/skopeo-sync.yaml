@@ -1,0 +1,4 @@
+git.hlan.in:
+  tls-verify: true
+  images-by-tag-regex:
+    kenr/solidcraft: ".*"

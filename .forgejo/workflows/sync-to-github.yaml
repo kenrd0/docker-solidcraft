@@ -1,0 +1,74 @@
+---
+name: Sync to GitHub
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "17 */6 * * *"
+  workflow_run:
+    workflows:
+      - Build and Push Docker Image
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  sync:
+    if: ${{ !github.event.workflow_run || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: docker
+    container: >-
+      docker.io/catthehacker/ubuntu:act-26.04@sha256:a17ca1ab0676e450e5383024da90a53521edbbcf1e85b13a4d4a20bd5663eaa9
+
+    steps:
+      - name: Checkout repository
+        uses: https://github.com/actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install just
+        uses: https://git.hlan.in/kenr/action-setup-just@main
+        with:
+          github-token: ${{ secrets.USER_GITHUB_TOKEN }}
+
+      - name: Secretspec
+        uses: https://github.com/cachix/secretspec-action@main
+        env:
+          VAULT_ADDR: ${{ vars.VAULT_ADDR }}
+          VAULT_ROLE_ID: ${{ vars.VAULT_ROLE_ID }}
+          VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
+        with:
+          profile: default
+          provider: vault_approle
+
+      - name: 'Set up skopeo'
+        uses: https://github.com/gonmmarques/setup-skopeo@v0.3.0
+        with:
+          version: latest
+
+      - name: Login to Forgejo Container Registry
+        uses: https://github.com/docker/login-action@v4
+        with:
+          registry: git.hlan.in
+          username: ${{ env.CI_REGISTRY_USER }}
+          password: ${{ env.CI_REGISTRY_TOKEN }}
+
+      - name: Login to GitHub Container Registry
+        uses: https://github.com/docker/login-action@v4
+        with:
+          registry: ${{ env.GHCR_REGISTRY }}
+          username: ${{ env.GHCR_USERNAME }}
+          password: ${{ env.GHCR_TOKEN }}
+
+      - name: Sync image repositories to GHCR
+        run: just skopeo::sync
+
+      - name: Sync main branch to GitHub
+        uses: https://github.com/ad-m/github-push-action@v0.8.0
+        with:
+          github_url: github.com
+          github_token: ${{ env.GH_REPO_TOKEN }}
+          repository: ${{ env.GHCR_USERNAME }}/docker-solidcraft
+          branch: main
+          force: true

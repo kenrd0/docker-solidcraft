@@ -6,9 +6,12 @@ FROM ghcr.io/linuxserver/baseimage-selkies:debiantrixie
 ARG SOLIDCRAFT_VERSION=0.45.0
 ARG TARGETARCH
 
-LABEL org.opencontainers.image.title="SolidCraft" \
+LABEL \
+    org.opencontainers.image.title="SolidCraft" \
+    org.opencontainers.image.version="${SOLIDCRAFT_VERSION}" \
     org.opencontainers.image.description="SolidCraft desktop streamed with Selkies" \
-    org.opencontainers.image.version="${SOLIDCRAFT_VERSION}"
+    org.opencontainers.image.licenses="MIT" \
+    org.opencontainers.image.source="https://github.com/kenrd0/docker-solidcraft"
 
 ENV TITLE=SolidCraft \
     NO_GAMEPAD=true \
