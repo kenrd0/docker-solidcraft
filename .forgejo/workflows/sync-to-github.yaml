@@ -43,7 +43,7 @@ jobs:
           provider: vault_approle
 
       - name: 'Set up skopeo'
-        uses: https://github.com/gonmmarques/setup-skopeo@v0.3.0
+        uses: https://github.com/gonmmarques/setup-skopeo@v0.4.0
         with:
           version: latest
 
