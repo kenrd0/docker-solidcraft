@@ -18,7 +18,7 @@ env:
 jobs:
   build-and-push:
     runs-on: docker
-    container: docker.io/catthehacker/ubuntu:act-26.04@sha256:a17ca1ab0676e450e5383024da90a53521edbbcf1e85b13a4d4a20bd5663eaa9
+    container: docker.io/catthehacker/ubuntu:act-26.04@sha256:fc96e68f607a38291c8057b4280aeba5e7164994c7262c09b15dc81cd786f1f1
 
     steps:
       - name: Checkout code
