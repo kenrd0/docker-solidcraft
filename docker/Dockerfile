@@ -3,7 +3,7 @@
 FROM ghcr.io/linuxserver/baseimage-selkies:debiantrixie
 
 # renovate: datasource=github-releases depName=tangency-labs/solidcraft
-ARG SOLIDCRAFT_VERSION=0.45.0
+ARG SOLIDCRAFT_VERSION=0.47.0
 ARG TARGETARCH
 
 LABEL \
