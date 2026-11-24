@@ -81,6 +81,6 @@ jobs:
 
       - name: Verify built image
         run: |
-          IMAGE="git.hlan.in/${{ env.FORGEJO_REPOSITORY }}:${{ env.VERSION }}"
+          IMAGE="git.hlan.in/${{ env.FORGEJO_REPOSITORY_OWNER }}/${{ env.NAME }}:${{ env.VERSION }}
           docker pull "${IMAGE}"
           docker run --rm --entrypoint /usr/bin/solidcraft-cli "${IMAGE}" --version
